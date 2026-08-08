@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/* ============================================
+   HH GOA 2026 - Cyberpunk / Hacker Theme
+   ============================================ */
+
+:root {
+  --bg-primary: #05050A; /* Deepest navy/black */
+  --bg-surface: rgba(0, 245, 212, 0.02);
+  --bg-surface-hover: rgba(0, 245, 212, 0.05);
+  --border: rgba(0, 245, 212, 0.15);
+  --border-focus: #00F5D4;
+  --text-primary: #F8FAFC;
+  --text-secondary: #00F5D4;
+  --text-muted: rgba(255, 255, 255, 0.4);
+  
+  /* Cyberpunk Palette */
+  --accent-teal: #00F5D4;
+  --accent-purple: #7C3AED;
+  --accent-pink: #FF00E5;
+  --accent-blue: #00B4F5;
+  --accent-orange: #FF5500;
+  
+  --gradient-main: linear-gradient(135deg, var(--accent-teal), var(--accent-blue), var(--accent-purple));
+  --gradient-neon: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-teal));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  font-family: var(--font-rajdhani), sans-serif;
+}
+
+/* Cyber Grid Background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glows */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(0, 245, 212, 0.05) 0%, transparent 50%);
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.step-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  animation: glitchFade 0.4s ease-out;
+}
+
+@keyframes glitchFade {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); filter: hue-rotate(90deg); }
+  50% { opacity: 0.5; filter: hue-rotate(-90deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: hue-rotate(0); }
+}
+
+/* ============================================
+   TYPOGRAPHY & HACKER VIBE
+   ============================================ */
+
+.hero-title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+}
+
+.gradient-text {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Badge Pill / Terminal Tag */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border: 1px solid var(--accent-teal);
+  background: rgba(0, 245, 212, 0.05);
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.2), inset 0 0 10px rgba(0, 245, 212, 0.1);
+  border-radius: 4px; /* Hard edges for cyber feel */
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-teal);
+  box-shadow: 0 0 8px var(--accent-teal);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ============================================
+   INPUTS & BUTTONS
+   ============================================ */
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--accent-blue);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-purple);
+  color: var(--text-primary);
+  font-family: var(--font-rajdhani), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.form-input:focus {
+  border-color: var(--accent-teal);
+  border-left-color: var(--accent-teal);
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.15);
+  background: rgba(0, 245, 212, 0.02);
+}
+
+.cta-button, .generate-btn, .action-btn.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  background: rgba(0, 245, 212, 0.1);
+  border: 1px solid var(--accent-teal);
+  color: var(--accent-teal);
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.cta-button:hover, .generate-btn.ready:hover, .action-btn.primary:hover {
+  background: var(--accent-teal);
+  color: #000;
+  box-shadow: 0 0 30px rgba(0, 245, 212, 0.6);
+  text-shadow: none;
+}
+
+.generate-btn.disabled {
+  border-color: var(--border);
+  color: var(--text-muted);
+  box-shadow: none;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+/* Secondary Actions */
+.action-btn.secondary {
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid var(--accent-purple);
+  color: #D8B4FE;
+}
+
+.action-btn.secondary:hover {
+  background: var(--accent-purple);
+  color: #FFF;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+}
+
+.action-btn.ghost {
+  background: transparent;
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+}
+
+/* ============================================
+   UI SECTIONS
+   ============================================ */
+
+.landing-hero, .form-step, .result-section {
+  padding: 60px 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.form-step > *, .result-section > * {
+  width: 100%;
+}
+
+.step-title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  color: var(--accent-pink);
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+/* Photo Upload Cyber Zone */
+.upload-zone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 240px;
+  margin: 0 auto 32px;
+  border: 2px dashed var(--accent-blue);
+  background: rgba(0, 180, 245, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  transition: all 0.3s;
+}
+
+.upload-zone:hover {
+  background: rgba(0, 180, 245, 0.15);
+  box-shadow: 0 0 20px rgba(0, 180, 245, 0.2);
+}
+
+.upload-text {
+  font-family: var(--font-orbitron), sans-serif;
+  color: var(--accent-blue);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) saturate(1.1);
+}
+
+.details-form-section {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-teal);
+  margin-bottom: 32px;
+}
+
+.builder-title-preview {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255, 0, 229, 0.05);
+  border: 1px solid var(--accent-pink);
+  border-left: 4px solid var(--accent-pink);
+  text-align: center;
+}
+
+.title-value {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-pink);
+  text-shadow: 0 0 10px rgba(255, 0, 229, 0.5);
+  letter-spacing: 1px;
+}
+
+/* Result Card Wrapper */
+.card-display {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 32px;
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.2), 0 0 80px rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  position: relative;
+}
+
+/* Back button */
+.back-btn {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.back-btn:hover {
+  color: var(--accent-teal);
+}
+
+/* Helper */
+.file-input { display: none; }
