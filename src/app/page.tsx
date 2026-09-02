@@ -13,8 +13,13 @@ type Step = 'landing' | 'form' | 'result';
 export default function Home() {
   const [step, setStep] = useState<Step>('landing');
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
+
+  // Form fields
   const [name, setName] = useState('');
-  const [stack, setStack] = useState('');
+  const [role, setRole] = useState('');
+  const [teamName, setTeamName] = useState('');
+  const [skills, setSkills] = useState<string[]>([]);
+
   const [cardDataUrl, setCardDataUrl] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -24,14 +29,16 @@ export default function Home() {
   }, []);
 
   const handleGenerate = useCallback(async () => {
-    if (!photoDataUrl || !name.trim() || !stack.trim()) return;
+    if (!photoDataUrl || !name.trim() || !role.trim()) return;
 
     setIsGenerating(true);
     try {
-      const builderTitle = getBuilderTitle(stack);
+      const builderTitle = getBuilderTitle(role + ' ' + skills.join(', '));
       const dataUrl = await generateCard({
         name: name.trim(),
-        stack: stack.trim(),
+        role: role.trim(),
+        teamName: teamName.trim(),
+        skills,
         builderTitle,
         photoDataUrl,
       });
@@ -44,23 +51,25 @@ export default function Home() {
     } finally {
       setIsGenerating(false);
     }
-  }, [photoDataUrl, name, stack]);
+  }, [photoDataUrl, name, role, teamName, skills]);
 
   const handleCreateAnother = useCallback(() => {
     setPhotoDataUrl(null);
     setName('');
-    setStack('');
+    setRole('');
+    setTeamName('');
+    setSkills([]);
     setCardDataUrl(null);
     setStep('form');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  const isFormValid = !!photoDataUrl && name.trim().length > 0 && stack.trim().length > 0;
+  const isFormValid = !!photoDataUrl && name.trim().length > 0 && role.trim().length > 0;
 
   return (
     <main className="app-container">
       {step === 'landing' && (
-        <div className="step-container" key="landing">
+        <div className="step-container" key="landing" style={{ maxWidth: '100vw', padding: 0 }}>
           <LandingHero onStart={handleStart} />
         </div>
       )}
@@ -77,7 +86,7 @@ export default function Home() {
                 Create Your <span className="gradient-text">Builder ID</span>
               </h1>
               <p className="step-subtitle">
-                Upload your photo and fill in your details
+                // Upload photo → Fill details → Generate passport
               </p>
             </div>
 
@@ -88,9 +97,13 @@ export default function Home() {
 
             <DetailsForm
               name={name}
-              stack={stack}
+              role={role}
+              teamName={teamName}
+              skills={skills}
               onNameChange={setName}
-              onStackChange={setStack}
+              onRoleChange={setRole}
+              onTeamNameChange={setTeamName}
+              onSkillsChange={setSkills}
             />
 
             <button
@@ -102,12 +115,12 @@ export default function Home() {
               id="generate-btn"
             >
               {isGenerating ? (
-                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
-                  <span className="spinner" style={{ width: '20px', height: '20px' }} />
-                  Generating...
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                  <span className="spinner" style={{ width: 18, height: 18 }} />
+                  Generating Identity...
                 </span>
               ) : (
-                '⚡ Generate Builder ID'
+                '⚡ Generate Builder Identity'
               )}
             </button>
           </div>
@@ -119,6 +132,7 @@ export default function Home() {
           <ResultView
             cardDataUrl={cardDataUrl}
             userName={name}
+            userRole={role}
             onCreateAnother={handleCreateAnother}
           />
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Orbitron, Space_Grotesk, Share_Tech_Mono, Rajdhani } from "next/font/google";
+import { Orbitron, Space_Grotesk, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -23,17 +23,14 @@ const shareTechMono = Share_Tech_Mono({
   display: "swap",
 });
 
-const rajdhani = Rajdhani({
-  variable: "--font-rajdhani",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "HH Goa 2026 Cyber Builder ID Generator",
+  title: "HH GOA 2026 — Builder Identity",
   description:
-    "Create your next-level Hacker House Goa 2026 identity card.",
+    "Verified Builder Identity for AI × Crypto Innovators. Create your official Hacker House Goa 2026 passport.",
+  openGraph: {
+    title: "HH GOA 2026 — Builder Identity",
+    description: "247 Builders. AI × Crypto. One House. Infinite Possibilities.",
+  },
 };
 
 export default function RootLayout({
@@ -43,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${orbitron.variable} ${spaceGrotesk.variable} ${shareTechMono.variable} ${rajdhani.variable}`}>
+      <body className={`${orbitron.variable} ${spaceGrotesk.variable} ${shareTechMono.variable}`}>
         {children}
       </body>
     </html>

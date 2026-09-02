@@ -1,0 +1,34 @@
+# ──────────────────────────────────────────────
+# SENTINEL VERIFY — Python requirements
+# ──────────────────────────────────────────────
+
+# Face recognition
+insightface>=0.7.3
+onnxruntime>=1.16.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Web search
+google-search-results>=2.4.2
+requests>=2.31.0
+
+# Blockchain
+web3>=6.11.0
+eth-account>=0.10.0
+
+# API / backend
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.25.0
+rich>=13.6.0
+click>=8.1.7
+
+# Testing
+pytest>=7.4.0
+pytest-mock>=3.12.0
+requests-mock>=1.11.0
